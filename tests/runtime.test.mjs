@@ -223,6 +223,29 @@ test('production routes preserve authentication and public content', { timeout: 
     assert.deepEqual(await (await request('/api/controller/session', { headers: { ...foreign } })).json(), { admin: false });
   });
 
+  await t.test('Community links to the WebApp without running a second notes workspace', async () => {
+    const target = 'https://atomic-notes-webapp-staging.vercel.app/';
+    for (const path of ['/app', '/app?next=https://example.invalid/&draft=synthetic']) {
+      const res = await request(path);
+      assert.equal(res.status, 307);
+      assert.equal(res.headers.get('location'), target);
+      assert.equal(res.headers.get('cache-control'), 'no-store');
+      assert.equal(res.headers.get('referrer-policy'), 'no-referrer');
+    }
+    for (const path of ['/', '/features', '/support']) {
+      const res = await request(path);
+      assert.equal(res.status, 200);
+      const html = await res.text();
+      assert.ok(html.includes('href="' + target + '"'), path);
+      assert.ok(!html.includes('href="/app"'), path);
+    }
+    assert.doesNotMatch(await (await request('/sitemap.xml')).text(), /\/app<\/loc>/);
+    const updates = await (await request('/updates')).text();
+    assert.match(updates, /Resolved notices listed/);
+    assert.doesNotMatch(updates, /Days without a listed event|Daily sync &amp; notification availability/);
+    assert.equal((await request('/api/updates/incidents?days=0')).status, 400);
+  });
+
   await t.test('Story is removed from routes, navigation and sitemap', async () => {
     const retired = await request('/story');
     assert.equal(retired.status, 404);

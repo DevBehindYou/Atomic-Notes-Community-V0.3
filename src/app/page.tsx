@@ -34,7 +34,7 @@ import {
   type NotificationRow,
 } from "@/lib/content";
 import { fetchActiveNotifications } from "@/lib/atomicServer";
-import { APK_URL, DEVELOPER_URL, SITE_URL } from "@/lib/site";
+import { WEBAPP_URL, APK_URL, DEVELOPER_URL, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -233,7 +233,7 @@ export default async function Home() {
               <p>Atomic Notes saves to your Android device first. Write offline and sync to your own Google Drive when you choose.</p>
               <div className="rv-note-actions">
                 <a href={APK_URL} className="rv-pill rv-pill-signal"><Download size={16} aria-hidden="true" /> Get Atomic Notes for Android</a>
-                <Link href="/app" className="rv-pill">Try notes in this browser <ArrowRight size={16} aria-hidden="true" /></Link>
+                <Link href={WEBAPP_URL} className="rv-pill">View WebApp preview <ArrowRight size={16} aria-hidden="true" /></Link>
               </div>
             </div>
             <figure className="rv-sample-note">

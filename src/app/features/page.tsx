@@ -27,7 +27,7 @@ import {
   VISIBILITY,
 } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import { APK_URL, SITE_URL } from "@/lib/site";
+import { WEBAPP_URL, APK_URL, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Features — Local-first notes, Drive sync & E2E vault",
@@ -131,8 +131,8 @@ export default function FeaturesPage() {
                 keeps the backup, and nobody mines your words.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
-                <Link href="/app" className="rv-pill rv-pill-signal">
-                  Try Local Web Workspace
+                <Link href={WEBAPP_URL} className="rv-pill rv-pill-signal">
+                  View WebApp preview
                   <ArrowRight size={15} />
                 </Link>
                 <a href={APK_URL} className="rv-pill">
@@ -403,10 +403,10 @@ export default function FeaturesPage() {
               </h2>
               <p className="text-[15px] leading-relaxed text-white/60">
                 We separate real v{RELEASE.version} Android features from roadmap work. Note that the{" "}
-                <Link href="/app" className="text-white underline underline-offset-4">
-                  Web Workspace
+                <Link href={WEBAPP_URL} className="text-white underline underline-offset-4">
+                  WebApp preview
                 </Link>{" "}
-                runs locally in your browser as an interactive preview; full cross-device browser Drive sync and iOS remain
+                shows development status. Browser editing, Drive sync and iOS remain
                 planned.
               </p>
             </div>
@@ -508,15 +508,15 @@ export default function FeaturesPage() {
                   Ready to try it
                 </div>
                 <h3 className="text-[26px] font-semibold text-white tracking-tight">
-                  Test the flow in your browser or install on Android.
+                  Preview the WebApp or install on Android.
                 </h3>
                 <p className="text-[14.5px] text-white/62 leading-relaxed">
-                  Open the local browser workspace right now, or verify and sideload the signed v{RELEASE.version} APK.
+                  Check browser development status, or verify and sideload the signed v{RELEASE.version} APK.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
-                <Link href="/app" className="rv-pill rv-pill-signal">
-                  Open Web Workspace
+                <Link href={WEBAPP_URL} className="rv-pill rv-pill-signal">
+                  View WebApp preview
                   <ArrowRight size={15} />
                 </Link>
                 <a href={APK_URL} className="rv-pill">

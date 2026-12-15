@@ -1,18 +1,19 @@
 "use client";
 
+import { WEBAPP_URL } from "@/lib/site";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight } from "lucide-react";
 import type { NavPage } from "./Chrome";
 
-const LINKS: { href: string; label: string; page: NavPage }[] = [
+const LINKS: { href: string; label: string; page?: NavPage }[] = [
   { href: "/", label: "Home", page: "home" },
   { href: "/features", label: "Features", page: "features" },
   { href: "/blog", label: "Blog", page: "blog" },
   { href: "/updates", label: "Updates", page: "updates" },
   { href: "/support", label: "Support", page: "support" },
-  { href: "/app", label: "Open App", page: "app" },
+  { href: WEBAPP_URL, label: "Web preview" },
 ];
 
 /**
@@ -110,7 +111,7 @@ export function MobileMenu({ current, repoUrl }: { current?: NavPage; repoUrl: s
                     <li key={l.href} style={{ "--i": i } as React.CSSProperties}>
                       <Link
                         href={l.href}
-                        aria-current={current === l.page ? "page" : undefined}
+                        aria-current={l.page && current === l.page ? "page" : undefined}
                         onClick={() => close(false)}
                       >
                         <span>{l.label}</span>

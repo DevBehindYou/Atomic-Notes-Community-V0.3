@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { RELEASE, REPO_URL } from "@/lib/content";
-import { APK_URL } from "@/lib/site";
+import { WEBAPP_URL, APK_URL } from "@/lib/site";
 import { RvMotion } from "./RvMotion";
 import { MobileMenu } from "./MobileMenu";
 import { BackToTop } from "./BackToTop";
@@ -11,8 +11,7 @@ export type NavPage =
   | "blog"
   | "updates"
   | "support"
-  | "sponsor"
-  | "app";
+  | "sponsor";
 
 /** The atom mark from the app icon, drawn for the dark dock. */
 export function AtomMark({ size = 24 }: { size?: number }) {
@@ -96,12 +95,11 @@ export function Dock({ current }: { current?: NavPage }) {
         <MobileMenu current={current} repoUrl={REPO_URL} />
         <span className="rv-dock-sep shrink-0" aria-hidden="true" />
         <Link
-          href="/app"
+          href={WEBAPP_URL}
           className="rv-dock-cta whitespace-nowrap shrink-0"
-          aria-current={current === "app" ? "page" : undefined}
         >
           <AtomDarkIcon />
-          Open App
+          Web preview
         </Link>
       </nav>
       <RvMotion />
@@ -150,7 +148,7 @@ export function RvFooter() {
               <Link href="/features">Features</Link>
             </li>
             <li>
-              <Link href="/app">Web Workspace</Link>
+              <Link href={WEBAPP_URL}>Web preview</Link>
             </li>
             <li>
               <Link href="/updates">Updates &amp; Status</Link>

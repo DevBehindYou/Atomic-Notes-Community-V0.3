@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "next lint",
     "test:smoke": "node --test tests/runtime.test.mjs",
-    "test:models": "node --experimental-strip-types --test tests/phoneShowcaseModel.test.mjs tests/updatesModel.test.mjs tests/webWorkspaceModel.test.mjs"
+    "test:models": "node --experimental-strip-types --test tests/phoneShowcaseModel.test.mjs tests/updatesModel.test.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

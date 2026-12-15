@@ -137,9 +137,9 @@ const TROUBLESHOOTING: TroubleshootingItem[] = [
   {
     id: "tr-web-sync",
     topic: "sync",
-    question: "Does the /app Web Workspace sync with my Android Google Drive notes?",
+    question: "Can I open my Android notes in the WebApp?",
     answer:
-      "Not yet. The /app Web Workspace on this website is a local-in-browser preview saved to your browser's localStorage so you can test the writing flow and Web Crypto AES-256-GCM vault sealing right away. Full cross-device browser Drive sync and an iOS build are on the roadmap.",
+      "The WebApp is in development. Sign-in, editing and sync are unavailable. Keep using the Android app for your notes.",
   },
 ];
 

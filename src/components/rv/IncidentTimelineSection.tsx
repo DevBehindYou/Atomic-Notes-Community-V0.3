@@ -6,7 +6,7 @@ import {
   CalendarDays,
   CheckCircle2,
   RefreshCw,
-  ShieldCheck,
+  Info,
   Wrench,
 } from "lucide-react";
 import {
@@ -60,7 +60,7 @@ function stateLabel(state: StabilityDayBucket["state"]): string {
 function barColor(state: StabilityDayBucket["state"], selected: boolean): string {
   if (state === "incident") return selected ? "#FF8A33" : "#FF6B00";
   if (state === "maintenance") return selected ? "#7D8CFF" : "#1F32F5";
-  return selected ? "#4ADE80" : "rgba(34, 197, 94, 0.55)";
+  return selected ? "#E5E7EB" : "rgba(156, 163, 175, 0.55)";
 }
 
 /**
@@ -139,7 +139,7 @@ export function IncidentTimelineSection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="flex flex-col gap-3">
             <p className="font-mono text-[12px] tracking-[0.14em] uppercase text-[#FF8A33]">
-              Service stability · Trailing 30 days
+              Service notices · Trailing 30 days
             </p>
             <h2
               id="incident-timeline-title"
@@ -158,15 +158,10 @@ export function IncidentTimelineSection({
           <div className="flex flex-wrap items-center gap-4 shrink-0">
             <div className="flex flex-col gap-1.5 text-left lg:text-right">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/45">
-                Days without a listed event
+                Resolved notices listed
               </p>
               <p className="font-mono text-[26px] font-medium text-white tabular-nums leading-none">
-                {error ? "—" : `${summary.incidentFreeDays} / ${summary.windowDays}`}
-                {!error && (
-                  <span className="ml-2 text-[14px] text-[#4ADE80]">
-                    {summary.stabilityPercent.toFixed(1)}%
-                  </span>
-                )}
+                {error ? "—" : summary.resolvedCount}
               </p>
             </div>
 
@@ -201,10 +196,10 @@ export function IncidentTimelineSection({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-[14px] font-medium text-white">
               <CalendarDays size={16} className="text-[#FF8A33]" aria-hidden="true" />
-              <span>Daily sync &amp; notification availability</span>
+              <span>Published notices by day</span>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11.5px] text-white/55">
-              <span>Operational</span>
+              <span>No notice listed</span>
               <span aria-hidden="true">·</span>
               <span className="text-[#7D8CFF]">Maintenance</span>
               <span aria-hidden="true">·</span>
@@ -215,7 +210,7 @@ export function IncidentTimelineSection({
           {/* 30 Day Bars */}
           <div
             role="group"
-            aria-label="30-day daily stability bars"
+            aria-label="30 days of published notices"
             className="items-end w-full"
             style={{
               display: "grid",
@@ -358,9 +353,9 @@ export function IncidentTimelineSection({
             }}
           >
             <div className="flex items-start gap-4">
-              <ShieldCheck
+              <Info
                 size={22}
-                className="text-[#4ADE80] shrink-0 mt-0.5"
+                className="text-white/65 shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <div className="flex flex-col gap-1.5">
@@ -369,13 +364,13 @@ export function IncidentTimelineSection({
                   style={{ fontSize: 18, fontWeight: 500, lineHeight: 1.3 }}
                 >
                   {selectedDay
-                    ? `No incidents on ${formatUtcDateHeading(selectedDay.dateKey)}.`
+                    ? `No notices listed for ${formatUtcDateHeading(selectedDay.dateKey)}.`
                     : "No resolved incidents listed in the past 30 days."}
                 </h3>
                 <p className="text-[14.5px] leading-relaxed text-white/65 max-w-[62ch]">
                   {selectedDay
-                    ? "Sync metadata relays and notification delivery operated normally throughout this day."
-                    : "This timeline reflects the notices available in the public feed."}
+                    ? "The absence of a notice does not establish service availability."
+                    : "Public notices may be incomplete. This is not an uptime measurement."}
                 </p>
               </div>
             </div>
