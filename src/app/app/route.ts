@@ -7,7 +7,6 @@ export function GET() {
     headers: {
       Location: WEBAPP_URL,
       "Cache-Control": "no-store",
-      "Referrer-Policy": "no-referrer",
     },
   });
 }

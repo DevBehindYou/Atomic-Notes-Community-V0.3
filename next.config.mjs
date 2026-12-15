@@ -37,6 +37,7 @@ const nextConfig = {
     ];
     return [
       { source: "/:path*", headers: shared },
+      { source: "/app", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
       // Exactly one owner of the Controller document policy: middleware.
       { source: "/:path((?!controller(?:/|$)).*)", headers: [{ key: "Content-Security-Policy", value: policy }] },
       { source: "/controller", headers: admin },
