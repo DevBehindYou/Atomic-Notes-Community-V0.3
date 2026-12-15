@@ -1,30 +1,50 @@
-import type { CSSProperties } from "react";
 import type { Viewport } from "next";
 import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  CloudUpload,
+  Cpu,
+  Database,
+  Download,
+  KeyRound,
+  Lock,
+  ShieldCheck,
+  Smartphone,
+  X,
+} from "lucide-react";
 import "./revamp.css";
-import { Dock, Icon, RvFooter, Ticks, type IconName, type Tick } from "@/components/rv/Chrome";
+import { Dock, RvFooter, Ticks, type Tick } from "@/components/rv/Chrome";
+import { AppPhoneShowcase } from "@/components/rv/AppPhoneShowcase";
+import { FeatureShowcase } from "@/components/rv/FeatureShowcase";
 import { TryCards } from "@/components/rv/TryCards";
 import { AskFaq } from "@/components/rv/AskFaq";
 import { CopyRow } from "@/components/rv/CopyRow";
-import { FeatChips } from "@/components/rv/FeatChips";
+import { INITIAL_SHOWCASE_NOTES } from "@/lib/phoneShowcaseModel";
 import { HeroAtom } from "@/components/rv/HeroAtom";
-import { FeatureVideo } from "@/components/rv/FeatureVideo";
 import { ReelCards, type ReelItem } from "@/components/rv/ReelCards";
-import { DEFINITION, FAQ, RELEASE, REPO_URL, type NotificationRow } from "@/lib/content";
+import {
+  COMPARISON,
+  DEFINITION,
+  FAQ,
+  PERFORMANCE,
+  RELEASE,
+  REPO_URL,
+  type NotificationRow,
+} from "@/lib/content";
 import { fetchActiveNotifications } from "@/lib/atomicServer";
 import { APK_URL, DEVELOPER_URL, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
-  themeColor: "#15171B",
+  themeColor: "#000000",
 };
 
 const M = (n: string) => `/mockups/mockups-01/atomic-notes-mockup-${n}.png`;
-/** The app screens in the burgundy iPhone frame (public/mockups/mockups-02), as 640px WebP. */
-const D = (n: string) => `/mockups/mockups-02/atomic-notes-mockup-${n}.webp`;
 /** Square feature videos (public/revamp/videos): the MP4 and its WebP poster frame. */
-const V = (name: string) => ({ src: `/revamp/videos/${name}.mp4`, poster: `/revamp/videos/${name}.webp` });
+const V = (name: string) => ({ src: `/revamp/videos/${name}.mp4?v=2`, poster: `/revamp/videos/${name}.webp?v=2` });
 const A = (name: string) => `/revamp/mascots/${name}`;
 
 async function latestUpdates(): Promise<NotificationRow[]> {
@@ -105,9 +125,9 @@ function jsonLd() {
 
 const TICKS: Tick[] = [
   { href: "#top", label: "Home", t: "hero" },
-  { href: "#built", label: "Built on", t: "built" },
-  { href: "#how-it-works", label: "How it works", t: "drift" },
-  { href: "#features", label: "What it does", t: "feat", sideways: true },
+  { href: "#redesign", label: "New UI/UX", t: "built" },
+  { href: "#how-it-works", label: "Architecture", t: "drift" },
+  { href: "#features", label: "What it does", t: "feat" },
   { href: "#energy", label: "Try it", t: "try" },
   { href: "#reel", label: "In motion", t: "reel", sideways: true },
   { href: "#faq", label: "Ask", t: "ask" },
@@ -115,79 +135,82 @@ const TICKS: Tick[] = [
   { href: "#get", label: "Get it", t: "get" },
 ];
 
-const STARS: [number, number][] = [
-  [6, 14], [14, 62], [22, 28], [31, 80], [44, 10], [52, 88], [61, 22],
-  [70, 70], [78, 12], [86, 52], [92, 84], [38, 46], [96, 30], [3, 88],
-];
-
-const TILES: [string, string, IconName][] = [
-  ["Flutter", "Cross-platform app code", "app"],
-  ["Hive CE", "Offline note creation", "hive"],
-  ["Drive API", "Google Drive notes sync", "cloudUp"],
-  ["Argon2id", "Makes your vault key", "wordsKey"],
-  ["AES-256-GCM", "Locks vault notes", "sealNote"],
-  ["Keystore", "Biometric app lock keys", "chip"],
-];
-
-const ROW_A = [
-  [D("01"), "Home screen with a pinned note"], [D("25"), "Note editor with a checklist"], [D("28"), "Six-word recovery phrase"],
-  [D("11"), "Atomic Energy and coins"], [D("03"), "Home screen with dark note cards"], [D("20"), "Cloud sync settings"],
-  [D("22"), "Biometric lock and screenshot blocking"], [D("02"), "Home screen, scrolled"],
-];
-const ROW_B = [
-  [D("05"), "Settings"], [D("21"), "Device and cloud note counts"], [D("07"), "Mascot picker"], [D("16"), "Profile"],
-  [D("19"), "Two-factor setup with a QR code"], [D("24"), "Searching notes"], [D("14"), "Recycle Bin"], [D("10"), "End-to-end encryption"],
-];
-
-type Case = {
-  key: string;
-  label: string;
-  title: string;
-  tags: string;
-  alt: string;
-  body: string;
-  noteLabel: string;
-  note: string;
-  minis: [IconName, string][];
-};
-
-const CASES: Case[] = [
+const STACK_CARDS = [
   {
-    key: "offline", label: "Offline", title: "Lost signal? Your note didn’t notice.", tags: "#Offline  #Editor",
-    alt: "Video: airplane mode turns on, a note is typed and saved on the device, and the app cold-starts in under a second",
-    body: "Subway tunnel, flight, basement office: the Atomic Notes app keeps writing to your phone the whole time. It’s local-first note-taking, so the network only matters when you choose to sync. Deleted something by mistake? The Recycle Bin keeps it until you empty it.",
-    noteLabel: "Measured on a real phone", note: "Opens in 0.5 to 0.9 seconds after a force stop, signal or no signal.",
-    minis: [["pen", "Saves every keystroke"], ["list", "Checklists in notes"], ["bin", "Recycle Bin"], ["plane", "Works in airplane mode"]],
+    name: "Flutter",
+    role: "Native-speed UI engine",
+    detail: "OLED surfaces with Figtree typography",
+    accent: "orange" as const,
+    icon: Smartphone,
   },
   {
-    key: "sync", label: "Sync", title: "Your Drive gets the notes. Our server gets the timestamps.", tags: "#Sync  #GoogleDrive",
-    alt: "Video: three notes become .atomic files in the My-Atomic-Notes Drive folder while the server keeps only IDs, flags and timestamps",
-    body: "Google Drive notes sync copies each note to a My-Atomic-Notes folder in your own Drive, one .atomic file per note. Turn on the vault and the folder becomes a secure cloud backup for notes, since Drive receives ciphertext and nothing else.",
-    noteLabel: "What the server keeps", note: "Note IDs, flags, and timestamps. Never your titles or text.",
-    minis: [["drive", "Your own Drive folder"], ["key", "drive.file scope"], ["copy", "Conflict copies"], ["retry", "Retries itself"]],
+    name: "Hive CE",
+    role: "Local-first database",
+    detail: "Instant writes on device with zero network dependency",
+    accent: "orange" as const,
+    icon: Database,
   },
   {
-    key: "privacy", label: "Privacy", title: "The key never leaves your phone.", tags: "#Privacy  #Vault",
-    alt: "Video: six recovery words become an Argon2id key, a note is sealed with AES-256-GCM, and only ciphertext reaches Drive and the server",
-    body: "Switch on the optional end-to-end encrypted vault and the Atomic Notes app becomes an encrypted notes app for Android. You write down six words, Argon2id turns them into a key on your phone, and AES-256-GCM note encryption seals each note before it syncs.",
-    noteLabel: "The honest part", note: "Lose the six words and nobody can open your vault notes, including us.",
-    minis: [["lock", "Argon2id key"], ["shield", "AES-256-GCM"], ["finger", "Biometric app lock"], ["eye", "No screenshots"]],
+    name: "Drive API",
+    role: "User-owned cloud sync",
+    detail: "One .atomic file per note inside My-Atomic-Notes",
+    accent: "blue" as const,
+    icon: CloudUpload,
   },
   {
-    key: "energy", label: "Energy", title: "Writing is free. Sync runs on energy.", tags: "#Energy  #FreeToStart",
-    alt: "Video: Atomic Energy gains 20 a day, a standard sync costs 5, an instant one 10, and an empty sync is free",
-    body: "Local notes are always free, and so are receive-only syncs. Uploads spend from a balance: it refills by 20 every 24 hours and tops out at 120, with 5 per automatic batch and 10 per instant one. Need more room? Coins lift the cap from 30 notes to 40, 50, or 100.",
-    noteLabel: "The exchange rate", note: "1 Atomic Coin turns into 40 energy.",
-    minis: [["ban", "No ads"], ["bolt", "+20 a day"], ["notes", "30 notes free"], ["coin", "Coins"]],
+    name: "Argon2id",
+    role: "On-device key derivation",
+    detail: "Turns your 6 recovery words into a vault key locally",
+    accent: "orange" as const,
+    icon: KeyRound,
+  },
+  {
+    name: "AES-256-GCM",
+    role: "Authenticated encryption",
+    detail: "Seals note titles & text before a byte leaves your phone",
+    accent: "orange" as const,
+    icon: Lock,
+  },
+  {
+    name: "Android Keystore",
+    role: "Device unlock",
+    detail: "Device-dependent biometric unlock and screen protection",
+    accent: "blue" as const,
+    icon: Cpu,
   },
 ];
 
 const REEL: ReelItem[] = [
-  { ...V("reel-sync"), alt: "Video: notes leave the phone and land as .atomic files in the My-Atomic-Notes folder in Google Drive", title: "Your notes. Your Drive.", desc: "Sync sends each note to a My-Atomic-Notes folder in your own Google Drive." },
-  { ...V("reel-checklist"), alt: "Video: a checklist inside a note, ticked off item by item", title: "Notes and to-dos, together.", desc: "Add a checklist to any note and tick items off as you go." },
-  { ...V("reel-capture"), alt: "Video: a note written with no signal saves on Done, then syncs once the phone is back online", title: "Capture now, sync later.", desc: "Notes save on your phone the moment you tap Done. Sync catches up whenever you’re online." },
-  { ...V("reel-privacy"), alt: "Video: biometric lock and screenshot blocking switch on in Security, and a screenshot comes out blank", title: "Privacy in two taps.", desc: "Security holds the biometric lock and screenshot blocking, side by side." },
-  { ...V("reel-images"), alt: "Video: three gallery photos drop into a note between its paragraphs", title: "Images ride along.", desc: "Add up to 3 photos from your gallery to any note. They sit inside the note, between your paragraphs." },
+  {
+    ...V("reel-sync"),
+    alt: "Video: notes leave the phone and land as .atomic files in the My-Atomic-Notes folder in Google Drive",
+    title: "Your notes. Your Drive.",
+    desc: "Sync sends each note to a My-Atomic-Notes folder in your own Google Drive.",
+  },
+  {
+    ...V("reel-checklist"),
+    alt: "Video: a checklist inside a note, ticked off item by item",
+    title: "Notes and to-dos, together.",
+    desc: "Add a checklist to any note and tick items off as you go.",
+  },
+  {
+    ...V("reel-capture"),
+    alt: "Video: a note written with no signal saves on Done, then syncs once the phone is back online",
+    title: "Capture now, sync later.",
+    desc: "Notes save on your phone the moment you tap Done. Sync catches up whenever you’re online.",
+  },
+  {
+    ...V("reel-privacy"),
+    alt: "Video: biometric lock and screenshot blocking switch on in Security, and a screenshot comes out blank",
+    title: "Privacy in two taps.",
+    desc: "Security holds the biometric lock and screenshot blocking, side by side.",
+  },
+  {
+    ...V("reel-images"),
+    alt: "Video: three gallery photos drop into a note between its paragraphs",
+    title: "Images ride along.",
+    desc: "Add up to 3 photos from your gallery to any note. They sit inside the note, between your paragraphs.",
+  },
 ];
 
 export default async function Home() {
@@ -203,209 +226,217 @@ export default async function Home() {
       <Ticks items={TICKS} label="Sections" />
 
       <main id="top">
-        {/* ATOM STAGE: the opening screen, before the hero */}
-        <HeroAtom />
-
-        {/* HERO */}
-        <section className="rv-hero rv-t-hero" aria-labelledby="hero-title">
-          <div className="rv-stars" aria-hidden="true" />
-          <div aria-hidden="true">
-            {STARS.map(([x, y], i) => (
-              <span
-                key={i}
-                className={i % 4 === 0 ? "rv-star rv-star-s" : "rv-star"}
-                style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${(i * 0.37).toFixed(2)}s` }}
-              />
-            ))}
-          </div>
-          <div className="rv-wrap" style={{ position: "relative" }}>
-            <div className="rv-hero-grid">
-              <div style={{ minWidth: 0 }}>
-                <h1 id="hero-title" className="rv-poster" style={{ fontSize: "clamp(56px, 6.4vw, 92px)", lineHeight: 0.9 }}>
-                  Atomic Notes
-                </h1>
-                <p style={{ marginTop: 14, fontSize: "clamp(24px, 2.4vw, 34px)", fontWeight: 600, letterSpacing: -0.6, lineHeight: 1.1 }}>
-                  <span className="rv-rotator" aria-hidden="true">
-                    <span className="rv-rotator-list">
-                      <span>Notes that stay yours.</span>
-                      <span className="rv-accent">Synced to your Drive.</span>
-                      <span>No ads in the app.</span>
-                      <span className="rv-accent">No AI reading along.</span>
-                      <span>No trackers inside.</span>
-                      <span className="rv-accent">Built by one developer.</span>
-                      <span>Works with no signal.</span>
-                      <span>Notes that stay yours.</span>
-                    </span>
-                  </span>
-                  <span className="rv-sr">
-                    Notes that stay yours. Synced to your Drive. No ads in the app. No AI reading along. No trackers inside. Built
-                    by one developer. Works with no signal.
-                  </span>
-                </p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 32 }}>
-                  <a href={APK_URL} className="rv-pill rv-pill-solid">
-                    Download the APK
-                  </a>
-                  <a href="#energy" className="rv-pill">
-                    Open It
-                  </a>
-                </div>
-              </div>
-              <div className="rv-orbit">
-                <svg viewBox="-200 -200 400 400" aria-hidden="true">
-                  <g fill="none" strokeWidth={1.5}>
-                    <ellipse rx="190" ry="68" stroke="#8F88FF" transform="rotate(30)" />
-                    <ellipse rx="190" ry="68" stroke="#8F88FF" transform="rotate(-30)" />
-                    <ellipse rx="190" ry="68" stroke="rgba(244,245,241,.35)" transform="rotate(90)" />
-                  </g>
-                  <circle cx="-164.5" cy="-95" r="6" fill="#8F88FF" />
-                  <circle cx="164.5" cy="-95" r="6" fill="#F4F5F1" />
-                  <circle cx="0" cy="190" r="6" fill="#8F88FF" />
-                </svg>
-                <div className="rv-porthole">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={A("tilde-wave.webp")} alt="Tilde, a pixel mascot, waving hello" width={480} height={480} loading="lazy" />
-                </div>
-              </div>
-              <div className="rv-hero-side" style={{ minWidth: 0 }}>
-                <p className="rv-muted" style={{ fontSize: 14 }}>
-                  Hi, I&apos;m Tilde.
-                </p>
-                <p style={{ marginTop: 8, fontSize: 20, fontWeight: 600, lineHeight: 1.35 }}>
-                  I keep your notes on your phone, not on someone else&apos;s server.
-                </p>
-                <p className="rv-muted" style={{ marginTop: 14, fontSize: 15, lineHeight: 1.6 }}>
-                  The Atomic Notes app is a private notes app without ads, AI features, or analytics. Notes save on your phone, a
-                  biometric app lock keeps them behind your fingerprint, and user-owned Google Drive storage holds the cloud copy
-                  instead of our servers.
-                </p>
-                <p className="rv-muted" style={{ marginTop: 16, fontSize: 14, lineHeight: 1.5 }}>
-                  Atomic Notes app {RELEASE.version} for {RELEASE.minAndroid} and newer. Built and maintained by one
-                  developer, Ashutosh Sharma.
-                </p>
+        <section className="rv-note-hero rv-t-hero" aria-labelledby="hero-title">
+          <div className="rv-wrap rv-note-spread">
+            <div className="rv-note-intro">
+              <h1 id="hero-title">Write it down.<br /><em>Keep it yours.</em></h1>
+              <p>Atomic Notes saves to your Android device first. Write offline and sync to your own Google Drive when you choose.</p>
+              <div className="rv-note-actions">
+                <a href={APK_URL} className="rv-pill rv-pill-signal"><Download size={16} aria-hidden="true" /> Get Atomic Notes for Android</a>
+                <Link href="/app" className="rv-pill">Try notes in this browser <ArrowRight size={16} aria-hidden="true" /></Link>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* BUILT ON */}
-        <section id="built" className="rv-t-built" aria-labelledby="built-title" style={{ padding: "0 0 96px" }}>
-          <div className="rv-wrap">
-            <div className="rv-panel" style={{ padding: 28 }}>
-              <p id="built-title" className="rv-muted" style={{ marginBottom: 22, fontSize: 14 }}>
-                What the Atomic Notes app runs on
-              </p>
-              <ul className="rv-tiles">
-                {TILES.map(([name, role, icon]) => (
-                  <li key={name}>
-                    <span className="rv-tile-icon">
-                      <Icon name={icon} size={30} />
-                    </span>
-                    <span className="rv-poster" style={{ fontSize: 26, lineHeight: 1 }}>
-                      {name}
-                    </span>
-                    <span className="rv-muted" style={{ fontSize: 12, marginTop: 6, lineHeight: 1.3 }}>
-                      {role}
-                    </span>
+            <figure className="rv-sample-note">
+              <figcaption>{INITIAL_SHOWCASE_NOTES[0].title}</figcaption>
+              <ul>
+                {INITIAL_SHOWCASE_NOTES[0].items?.map(item => (
+                  <li key={item.id} data-done={item.done}>
+                    <span className="rv-note-box" aria-hidden="true">{item.done && <Check size={17} />}</span>
+                    <span>{item.label}</span>
+                    <span className="rv-sr">{item.done ? " (complete)" : " (open)"}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+              <a href="#redesign">Try this checklist <ArrowRight size={16} aria-hidden="true" /></a>
+            </figure>
           </div>
         </section>
 
-        {/* STATEMENT, with screenshot rows that drift in opposite directions */}
-        <section id="how-it-works" className="rv-drift" aria-labelledby="statement" style={{ padding: "24px 0 120px", overflow: "hidden" }}>
+        {/* REVAMPED APP UI/UX LIVE INTERACTIVE SHOWCASE */}
+        <section
+          id="redesign"
+          className="rv-sec rv-t-built"
+          aria-label="Redesigned Atomic Notes UI/UX interactive preview"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 55% at 72% 40%, rgba(31,50,245,0.12), transparent 65%), radial-gradient(ellipse 55% 45% at 15% 20%, rgba(255,107,0,0.08), transparent 60%), #000000",
+          }}
+        >
           <div className="rv-wrap">
-            <h2 id="statement" style={{ fontSize: "clamp(28px, 3.3vw, 46px)", lineHeight: 1.2, fontWeight: 500, letterSpacing: -0.6, maxWidth: "30ch" }}>
-              Your phone keeps the original. Your Drive keeps the copy.
-              <span className="rv-statement-2">Turn on the vault, and your words leave the phone as ciphertext.</span>
-            </h2>
+            <AppPhoneShowcase />
           </div>
-          <div style={{ marginTop: 64, display: "flex", flexDirection: "column", gap: 16 }} aria-label="App screens">
-            {[ROW_A, ROW_B].map((row, r) => (
-              <div key={r} className={r === 0 ? "rv-row rv-row-a" : "rv-row rv-row-b"}>
-                {row.map(([src, alt], i) => (
-                  <figure className="rv-shot" key={i}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={alt} width={640} height={1312} loading="lazy" decoding="async" />
-                  </figure>
+        </section>
+
+        {/* ARCHITECTURE & MEASURED PERFORMANCE BENTO */}
+        <section id="how-it-works" className="rv-sec rv-drift" aria-labelledby="statement">
+          <div className="rv-wrap flex flex-col gap-16">
+            {/* Editorial Manifesto + Live Metrics Strip */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+              <div className="lg:col-span-8">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="h-[2px] w-7 bg-[#1F32F5] inline-block" aria-hidden="true" />
+                  <span className="font-mono text-xs tracking-[0.18em] uppercase text-[#7B8BFF]">
+                    Architecture · Verified Stack
+                  </span>
+                </div>
+                <h2 id="statement" className="rv-display text-white">
+                  Your phone keeps the original.
+                  <span className="block">Your Drive keeps the copy.</span>
+                  <span className="block text-white/48 mt-2">
+                    Turn on the vault, and your words leave the phone as ciphertext.
+                  </span>
+                </h2>
+              </div>
+
+              <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+                {PERFORMANCE.map((metric, idx) => (
+                  <div
+                    key={metric.k}
+                    className="rounded-[20px] px-5 py-4 border flex items-baseline justify-between gap-4"
+                    style={{ background: "#111111", borderColor: "rgba(255,255,255,0.09)" }}
+                  >
+                    <span className="text-[13px] text-white/60">{metric.k}</span>
+                    <span
+                      className="font-mono text-[20px] font-medium tabular-nums shrink-0"
+                      style={{ color: idx === 2 ? "#FF8533" : "#7B8BFF" }}
+                    >
+                      {metric.v}
+                    </span>
+                  </div>
                 ))}
               </div>
-            ))}
-          </div>
-        </section>
+            </div>
 
-        {/* WHAT IT DOES: pinned, slides left */}
-        <section id="features" className="rv-hs rv-feat" aria-labelledby="features-title">
-          <div className="rv-hs-stick">
-            <div className="rv-wrap rv-hs-head">
-              <h2 id="features-title" className="rv-h2" style={{ fontSize: "clamp(28px, 3vw, 40px)" }}>
-                What the Atomic Notes app does.
-              </h2>
-              <FeatChips sectionId="features" items={CASES.map((c) => ({ key: c.key, label: c.label }))} />
-            </div>
-            <div className="rv-hs-track">
-              {CASES.map((c) => (
-                <article key={c.key} id={`f-${c.key}`} className="rv-fpanel" aria-labelledby={`case-${c.key}`}>
-                  <div className="rv-fmedia">
-                    <div className="rv-fclip">
-                      <FeatureVideo src={`/revamp/videos/what-${c.key}.mp4`} poster={`/revamp/videos/what-${c.key}.webp`} label={c.alt} />
+            {/* 6-Card Foundation Bento */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {STACK_CARDS.map((item) => {
+                const IconCmp = item.icon;
+                const isBlue = item.accent === "blue";
+                return (
+                  <div
+                    key={item.name}
+                    className="rounded-[24px] p-6 border flex flex-col justify-between gap-5 transition-colors hover:border-white/20"
+                    style={{ background: "#111111", borderColor: "rgba(255,255,255,0.085)" }}
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <span
+                        className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
+                        style={{
+                          background: isBlue ? "rgba(31, 50, 245, 0.18)" : "rgba(255, 107, 0, 0.14)",
+                          color: isBlue ? "#7B8BFF" : "#FF8533",
+                        }}
+                      >
+                        <IconCmp size={20} strokeWidth={1.8} />
+                      </span>
+                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/45">
+                        {item.role}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="rv-card-h3 text-white">{item.name}</h3>
+                      <p className="mt-1.5 text-[14px] leading-[1.55] text-white/60">{item.detail}</p>
                     </div>
                   </div>
-                  <div className="rv-panel rv-finfo">
-                    <p className="rv-tag">{c.tags}</p>
-                    <h3 id={`case-${c.key}`}>{c.title}</h3>
-                    <p className="rv-fbody">{c.body}</p>
-                    <div className="rv-fnote">
-                      <p className="rv-muted" style={{ fontSize: 13 }}>
-                        {c.noteLabel}
-                      </p>
-                      <p style={{ marginTop: 4, fontSize: 15, lineHeight: 1.5 }}>{c.note}</p>
-                    </div>
-                    <ul className="rv-fminis">
-                      {c.minis.map(([icon, t]) => (
-                        <li key={t}>
-                          <Icon name={icon} />
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ))}
+                );
+              })}
             </div>
-            <div className="rv-wrap">
-              <div className="rv-hs-bar">
-                <span />
+
+            {/* Crisp Architectural Contrast: Typical Cloud Apps vs Atomic Notes */}
+            <div
+              className="rounded-[28px] border overflow-hidden"
+              style={{ background: "#0C0C0C", borderColor: "rgba(255,255,255,0.09)" }}
+            >
+              <div
+                className="grid grid-cols-1 md:grid-cols-2 border-b text-[12px] font-mono uppercase tracking-[0.14em]"
+                style={{ borderColor: "rgba(255,255,255,0.09)" }}
+              >
+                <div className="px-6 py-4 text-white/45">Typical Cloud Notes Apps</div>
+                <div
+                  className="px-6 py-4 text-[#FF8533] border-t md:border-t-0 md:border-l"
+                  style={{ borderColor: "rgba(255,255,255,0.09)", background: "rgba(255,107,0,0.04)" }}
+                >
+                  Atomic Notes Approach
+                </div>
+              </div>
+              <div className="divide-y" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
+                {COMPARISON.map((row) => (
+                  <div
+                    key={row.them}
+                    className="grid grid-cols-1 md:grid-cols-2"
+                    style={{ borderColor: "rgba(255,255,255,0.07)" }}
+                  >
+                    <div className="px-6 py-4 flex items-start gap-3 text-[14.5px] text-white/52 leading-[1.55]">
+                      <X size={16} className="text-white/30 shrink-0 mt-1" />
+                      <span>{row.them}</span>
+                    </div>
+                    <div
+                      className="px-6 py-4 flex items-start gap-3 text-[14.5px] text-white/92 leading-[1.55] border-t md:border-t-0 md:border-l"
+                      style={{ borderColor: "rgba(255,255,255,0.07)", background: "rgba(255,107,0,0.025)" }}
+                    >
+                      <Check size={16} className="text-[#FF6B00] shrink-0 mt-1" />
+                      <span>{row.us}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* TRY IT: three demo cards that open like an accordion */}
+        {/* WHAT IT DOES: Modern Tabbed Feature Spotlight with real square videos */}
+        <section id="features" className="rv-sec rv-feat" aria-labelledby="features-title">
+          <div className="rv-wrap flex flex-col gap-10">
+            <FeatureShowcase />
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
+              <p className="text-[15px] text-white/60">
+                Want the complete technical breakdown, visibility matrix, and roadmap?
+              </p>
+              <Link href="/features" className="rv-pill">
+                Explore all features
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* TRY IT: three interactive browser labs */}
         <section id="energy" className="rv-sec rv-t-try" aria-labelledby="try-title">
           <div className="rv-wrap">
-            <h2 id="try-title" className="rv-h2">
-              Try the Atomic Notes app or play with it.
-            </h2>
-            <p className="rv-lede" style={{ marginTop: 14 }}>
-              Three working models of how it handles your notes. They run in your browser, and nothing you type leaves this
-              page.
-            </p>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="h-[2px] w-7 bg-[#FF6B00] inline-block" aria-hidden="true" />
+                  <span className="font-mono text-xs tracking-[0.18em] uppercase text-[#FF8533]">
+                    Interactive Browser Labs
+                  </span>
+                </div>
+                <h2 id="try-title" className="rv-display text-white max-w-[19ch]">
+                  Don&apos;t take our word for it. Test the cryptography live.
+                </h2>
+              </div>
+              <p className="text-[15.5px] leading-[1.6] text-white/60 max-w-[44ch]">
+                Three working local models running right inside your browser tab. Nothing you type leaves this page.
+              </p>
+            </div>
             <div style={{ marginTop: 48 }}>
               <TryCards />
             </div>
           </div>
         </section>
 
-        {/* THE APP IN MOTION: pinned, slides left like every sideways section, Tilde walks the ground */}
+        {/* THE APP IN MOTION: horizontal real-video reel with Tilde walking */}
         <section id="reel" className="rv-hs rv-reel" aria-labelledby="reel-title">
           <div className="rv-hs-stick">
-            <div className="rv-wrap">
-              <h2 id="reel-title" className="rv-h2" style={{ fontSize: "clamp(28px, 3vw, 40px)" }}>
-                The app in motion.
-              </h2>
+            <div className="rv-wrap flex items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#7B8BFF] mb-2">
+                  Real Device Flows
+                </p>
+                <h2 id="reel-title" className="rv-display-sm text-white">
+                  The app in motion.
+                </h2>
+              </div>
+              <p className="hidden sm:block font-mono text-[12px] text-white/45">Hover any clip to expand</p>
             </div>
             <div className="rv-hs-track rv-reel-track">
               <ReelCards items={REEL} />
@@ -422,14 +453,24 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ASK */}
+        <HeroAtom />
+
+        {/* ASK ME ANYTHING */}
         <section id="faq" className="rv-sec rv-t-ask" aria-labelledby="ask-title">
-          <div className="rv-wrap" style={{ maxWidth: 860 }}>
+          <div className="rv-wrap" style={{ maxWidth: 880 }}>
             <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 24, flexWrap: "wrap" }}>
-              <h2 id="ask-title" className="rv-h2">
-                Ask me anything.
-              </h2>
-              <div className="rv-paper-card rv-pop" style={{ width: 140, rotate: "3deg" }}>
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="h-[2px] w-7 bg-[#FF6B00] inline-block" aria-hidden="true" />
+                  <span className="font-mono text-xs tracking-[0.18em] uppercase text-white/55">
+                    Grounded Q&amp;A · Zero Hype
+                  </span>
+                </div>
+                <h2 id="ask-title" className="rv-display text-white">
+                  Ask me anything.
+                </h2>
+              </div>
+              <div className="rv-paper-card rv-pop" style={{ width: 132, rotate: "3deg" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={A("tilde-type.webp")} alt="Tilde typing into a terminal" width={480} height={480} loading="lazy" />
               </div>
@@ -438,44 +479,80 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* THE MAKER */}
+        {/* THE MAKER: Editorial Bento */}
         <section id="maker" className="rv-sec rv-t-maker" aria-labelledby="maker-title">
           <div className="rv-wrap">
-            <h2 id="maker-title" className="rv-h2">
-              Built by one developer, after one bad evening.
-            </h2>
-            <p className="rv-lede" style={{ marginTop: 16 }}>
-              &ldquo;I kept everything in a notes app: tasks, expenses, prescriptions, work links. One evening a stranger took
-              over my X account, and my Gmail turned up on sites I never joined. I had no idea where my notes lived or who
-              could reach them. So I built the Atomic Notes app to answer both.&rdquo;
-            </p>
-            <p className="rv-muted" style={{ marginTop: 12, fontSize: 14 }}>
-              Ashutosh Sharma, DevBehindYou
-            </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 16, marginTop: 48 }}>
-              <div className="rv-panel rv-reveal" style={{ minHeight: 260, display: "flex", alignItems: "center", justifyContent: "center", background: "#15171B", overflow: "hidden" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={A("dev-worker.webp")} alt="Ashutosh Sharma’s DevBehindYou avatar, a hooded developer at work" width={240} height={240} loading="lazy" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+              <div className="lg:col-span-7">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="h-[2px] w-7 bg-[#1F32F5] inline-block" aria-hidden="true" />
+                  <span className="font-mono text-xs tracking-[0.18em] uppercase text-[#7B8BFF]">
+                    Independent Software · DevBehindYou
+                  </span>
+                </div>
+                <h2 id="maker-title" className="rv-display text-white">
+                  Built by one developer, after one bad evening.
+                </h2>
               </div>
-              <div className="rv-panel rv-reveal" style={{ padding: 26, background: "#3A2FF0", borderColor: "#3A2FF0", display: "flex", alignItems: "flex-end" }}>
-                <p className="rv-voice" style={{ fontSize: 22, lineHeight: 1.3 }}>
+              <div className="lg:col-span-5">
+                <p className="text-[16px] leading-[1.68] text-white/68">
+                  &ldquo;I kept everything in a notes app: tasks, expenses, prescriptions, work links. One evening a stranger
+                  took over my X account, and my Gmail turned up on sites I never joined. I had no idea where my notes lived or
+                  who could reach them. So I built Atomic Notes to answer both.&rdquo;
+                </p>
+                <p className="font-mono text-[12px] text-white/45 mt-3">Ashutosh Sharma · DevBehindYou</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+              <div
+                className="rounded-[24px] border rv-reveal flex items-center justify-center min-h-[260px] overflow-hidden"
+                style={{ background: "#15171B", borderColor: "rgba(255,255,255,0.09)" }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={A("dev-worker.webp")}
+                  alt="Ashutosh Sharma’s DevBehindYou avatar, a hooded developer at work"
+                  width={240}
+                  height={240}
+                  loading="lazy"
+                />
+              </div>
+
+              <div
+                className="rounded-[24px] p-7 rv-reveal flex flex-col justify-between min-h-[260px]"
+                style={{ background: "#1F32F5", color: "#FFFFFF" }}
+              >
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/75">Principle</span>
+                <p className="text-[22px] font-light leading-[1.3] tracking-[-0.02em]" style={{ fontWeight: 300 }}>
                   Nothing to hide still leaves plenty to protect.
-                  <span style={{ display: "block", marginTop: 12 }}>Write freely. Keep the key.</span>
+                  <span className="block mt-3 font-medium">Write freely. Keep the key.</span>
                 </p>
               </div>
-              <div className="rv-reveal" style={{ minHeight: 260, borderRadius: 18, background: "#F4F5F1", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+
+              <div
+                className="rounded-[24px] rv-reveal flex items-center justify-center min-h-[260px] overflow-hidden"
+                style={{ background: "#F5F5F5" }}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={A("rocco-idle.webp")} alt="Rocco, an Atomic Notes pixel mascot, swishing its tail" width={240} height={240} loading="lazy" />
+                <img
+                  src={A("rocco-idle.webp")}
+                  alt="Rocco, an Atomic Notes pixel mascot, swishing its tail"
+                  width={240}
+                  height={240}
+                  loading="lazy"
+                />
               </div>
-              <div className="rv-panel rv-reveal" style={{ padding: 26, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 16 }}>
-                <p className="rv-poster" style={{ fontSize: 56, lineHeight: 0.9 }}>
+
+              <div
+                className="rounded-[24px] p-7 border rv-reveal flex flex-col justify-between min-h-[260px]"
+                style={{ background: "#141414", borderColor: "rgba(255,255,255,0.1)" }}
+              >
+                <p className="rv-poster text-[56px] leading-[0.88] text-white">
                   One
                   <br />
-                  developer
+                  <span className="text-[#FF6B00]">developer</span>
                 </p>
-                <Link href="/story" className="rv-pill" style={{ alignSelf: "flex-start" }}>
-                  Read how it started
-                </Link>
               </div>
             </div>
           </div>
@@ -485,24 +562,43 @@ export default async function Home() {
         <section id="updates" className="rv-sec" aria-labelledby="updates-title">
           <div className="rv-wrap">
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 16 }}>
-              <h2 id="updates-title" className="rv-h2">
-                Latest from the build.
-              </h2>
+              <div>
+                <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#FF8533] mb-2">
+                  Live Build Feed
+                </p>
+                <h2 id="updates-title" className="rv-display-sm text-white">
+                  Latest from the build.
+                </h2>
+              </div>
               <Link href="/updates" className="rv-pill">
                 All updates
+                <ArrowRight size={15} />
               </Link>
             </div>
             <div className="rv-updates" style={{ marginTop: 28 }}>
               {updates.length === 0 && (
-                <div className="rv-panel" style={{ padding: 22 }}>
+                <div className="rv-panel" style={{ padding: 24 }}>
                   <p className="rv-muted">No active updates right now. Check back soon.</p>
                 </div>
               )}
               {updates.map((n) => (
-                <article className="rv-panel" key={n.id} style={{ padding: 22, display: "flex", flexDirection: "column", gap: 8 }}>
-                  <p className="rv-tag">{n.type.replace(/_/g, " ")}</p>
-                  <h3 style={{ fontSize: 18 }}>{n.subject}</h3>
-                  <p className="rv-muted" style={{ fontSize: 15, lineHeight: 1.55 }}>
+                <article
+                  className="rounded-[22px] border"
+                  key={n.id}
+                  style={{
+                    padding: 24,
+                    background: "#121212",
+                    borderColor: "rgba(255,255,255,0.09)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 10,
+                  }}
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FF8533]">
+                    {n.type.replace(/_/g, " ")}
+                  </p>
+                  <h3 style={{ fontSize: 19, fontWeight: 500 }}>{n.subject}</h3>
+                  <p className="rv-muted" style={{ fontSize: 14.5, lineHeight: 1.6 }}>
                     {n.description}
                   </p>
                 </article>
@@ -511,40 +607,65 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* GET IT */}
+        {/* GET IT: High-Trust Sideload & Cryptographic Verification */}
         <section id="get" className="rv-sec rv-t-get" aria-labelledby="get-title">
           <div className="rv-wrap">
             <div
-              className="rv-panel"
-              style={{ position: "relative", padding: "clamp(28px, 5vw, 56px)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", gap: 40, alignItems: "start" }}
+              className="rounded-[32px] border relative"
+              style={{
+                background:
+                  "radial-gradient(ellipse 60% 70% at 15% 15%, rgba(255,107,0,0.12), transparent 60%), radial-gradient(ellipse 50% 60% at 85% 90%, rgba(31,50,245,0.14), transparent 60%), #111111",
+                borderColor: "rgba(255,255,255,0.12)",
+                padding: "clamp(28px, 5vw, 56px)",
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))",
+                gap: 44,
+                alignItems: "start",
+              }}
             >
               <div className="rv-paper-card rv-pop rv-jumper">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={A("tilde-jump.webp")} alt="Tilde jumping" width={480} height={480} loading="lazy" />
               </div>
+
               <div>
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#FF8533] mb-4">
+                  <ShieldCheck size={14} />
+                  Signed Release · v{RELEASE.version}
+                </div>
                 <h2 id="get-title" className="rv-poster" style={{ fontSize: "clamp(48px, 6vw, 88px)", lineHeight: 0.9 }}>
                   Sideload it. <span className="rv-accent">Keep control.</span>
                 </h2>
                 <p className="rv-lede" style={{ marginTop: 18 }}>
-                  Most phones need the file ending in arm64-v8a.apk. Version {RELEASE.version} installs over earlier versions and
-                  keeps your notes. Needs {RELEASE.minAndroid} or newer.
+                  Most phones need the file ending in <span className="font-mono text-white/90">arm64-v8a.apk</span>.
+                  Version {RELEASE.version} installs right over earlier versions and preserves your local notes. Needs{" "}
+                  {RELEASE.minAndroid} or newer.
                 </p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 28 }}>
                   <a href={APK_URL} className="rv-pill rv-pill-signal">
-                    Download the APK
+                    <Download size={16} />
+                    Get Atomic Notes for Android
                   </a>
+                  <Link href="/support" className="rv-pill">
+                    Install &amp; verify guide
+                    <ArrowRight size={15} />
+                  </Link>
                   <a href={REPO_URL} className="rv-pill" target="_blank" rel="noreferrer">
                     View the source
+                    <ArrowUpRight size={15} />
                   </a>
                 </div>
               </div>
+
               <div style={{ display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}>
-                <p className="rv-muted" style={{ fontSize: 14 }}>
-                  Check the file before you install it
+                <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-white/55">
+                  Verify the APK before you install
                 </p>
                 <CopyRow label="Certificate SHA-256" value={RELEASE.certSha256} />
-                <CopyRow label="Check it with" value={`apksigner verify --print-certs atomic-notes-${RELEASE.version}-arm64-v8a.apk`} />
+                <CopyRow
+                  label="Check it with"
+                  value={`apksigner verify --print-certs atomic-notes-${RELEASE.version}-arm64-v8a.apk`}
+                />
               </div>
             </div>
           </div>

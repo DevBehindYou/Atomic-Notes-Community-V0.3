@@ -296,8 +296,8 @@ function SealCard(props: CardProps) {
             <p
               style={
                 isCipher
-                  ? { fontSize: 13, lineHeight: 1.6, fontFamily: "var(--font-mono), monospace", color: "#8F88FF", overflowWrap: "anywhere" }
-                  : { fontSize: 15, lineHeight: 1.6, color: "rgba(244,245,241,.78)", overflowWrap: "anywhere" }
+                  ? { fontSize: 13, lineHeight: 1.6, fontFamily: "var(--font-mono), monospace", color: "#FF8533", overflowWrap: "anywhere" }
+                  : { fontSize: 15, lineHeight: 1.6, color: "rgba(255,255,255,.78)", overflowWrap: "anywhere" }
               }
             >
               {shown}
@@ -445,7 +445,7 @@ function EnergyCard(props: CardProps) {
   };
 
   const pct = energy / CAP;
-  const barColor = energy < 10 ? "#FF8A80" : energy >= 80 ? "#EB7D00" : "#8F88FF";
+  const barColor = energy < 10 ? "#FF5252" : energy >= 80 ? "#FF6B00" : "#4A5BFF";
 
   const meter = (
     <div className="rv-meter" data-shake={shake}>
@@ -650,7 +650,7 @@ function PrivacyCard(props: CardProps) {
                 style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "11px 0", borderBottom: "1px solid rgba(244,245,241,.10)", fontSize: 14 }}
               >
                 <span className="rv-muted">{r[0]}</span>
-                <span style={{ textAlign: "right", fontWeight: 600, color: vault && i === 1 ? "#8F88FF" : undefined }}>
+                <span style={{ textAlign: "right", fontWeight: 600, color: vault && i === 1 ? "#FF8533" : undefined }}>
                   {vault ? r[2] : r[1]}
                 </span>
               </div>
@@ -681,15 +681,15 @@ function PrivacyCard(props: CardProps) {
             </button>
             <div className="rv-legend" aria-hidden="true">
               <span>
-                <i style={{ background: "#F4F5F1" }} />
+                <i style={{ background: "#FFFFFF" }} />
                 Readable
               </span>
               <span>
-                <i style={{ background: "#8F88FF" }} />
+                <i style={{ background: "#FF6B00" }} />
                 Ciphertext
               </span>
               <span>
-                <i style={{ background: "#25272D", border: "1px solid rgba(244,245,241,.3)" }} />
+                <i style={{ background: "#1E1E1E", border: "1px solid rgba(255,255,255,.28)" }} />
                 Metadata
               </span>
             </div>

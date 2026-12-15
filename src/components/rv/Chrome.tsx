@@ -1,78 +1,108 @@
 import Link from "next/link";
 import { RELEASE, REPO_URL } from "@/lib/content";
+import { APK_URL } from "@/lib/site";
 import { RvMotion } from "./RvMotion";
 import { MobileMenu } from "./MobileMenu";
 import { BackToTop } from "./BackToTop";
+
+export type NavPage =
+  | "home"
+  | "features"
+  | "blog"
+  | "updates"
+  | "support"
+  | "sponsor"
+  | "app";
 
 /** The atom mark from the app icon, drawn for the dark dock. */
 export function AtomMark({ size = 24 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="-384 -384 768 768" aria-hidden="true">
       <g fill="none" strokeWidth={36}>
-        <ellipse rx="336" ry="124" stroke="#8F88FF" transform="rotate(30)" />
-        <ellipse rx="336" ry="124" stroke="#8F88FF" transform="rotate(-30)" />
-        <ellipse rx="336" ry="124" stroke="#F4F5F1" transform="rotate(90)" />
+        <ellipse rx="336" ry="124" stroke="#4A5BFF" transform="rotate(30)" />
+        <ellipse rx="336" ry="124" stroke="#4A5BFF" transform="rotate(-30)" />
+        <ellipse rx="336" ry="124" stroke="#FFFFFF" transform="rotate(90)" />
       </g>
-      <circle cx="-290.98" cy="-168" r="44" fill="#8F88FF" />
-      <circle cx="290.98" cy="-168" r="44" fill="#F4F5F1" />
-      <circle cx="0" cy="336" r="44" fill="#8F88FF" />
-      <circle r="84" fill="#F4F5F1" />
-      <circle r="32" fill="#15171B" />
+      <circle cx="-290.98" cy="-168" r="46" fill="#FF6B00" />
+      <circle cx="290.98" cy="-168" r="44" fill="#FFFFFF" />
+      <circle cx="0" cy="336" r="44" fill="#4A5BFF" />
+      <circle r="84" fill="#FFFFFF" />
+      <circle r="32" fill="#000000" />
     </svg>
   );
 }
 
-/** The app's on-dark icon (assets/new-atomic-icons/svg/atomic-icon-on-dark.svg) on an ink disc, strokes thickened for 30px. */
-function AtomDarkIcon({ size = 30 }: { size?: number }) {
+/** The app's on-dark icon on an OLED black disc, strokes thickened for 30px. */
+function AtomDarkIcon({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="-460 -460 920 920" aria-hidden="true" className="rv-dock-icon">
-      <circle r="460" fill="#15171B" />
-      <g fill="none" strokeWidth={34}>
-        <ellipse rx="336" ry="124" stroke="#3A2FF0" transform="rotate(30)" />
-        <ellipse rx="336" ry="124" stroke="#3A2FF0" transform="rotate(-30)" />
-        <ellipse rx="336" ry="124" stroke="#F4F5F1" transform="rotate(90)" />
+      <circle r="460" fill="#000000" />
+      <g fill="none" strokeWidth={36}>
+        <ellipse rx="336" ry="124" stroke="#1F32F5" transform="rotate(30)" />
+        <ellipse rx="336" ry="124" stroke="#1F32F5" transform="rotate(-30)" />
+        <ellipse rx="336" ry="124" stroke="#FFFFFF" transform="rotate(90)" />
       </g>
-      <circle cx="-290.98" cy="-168" r="44" fill="#3A2FF0" />
-      <circle cx="290.98" cy="-168" r="44" fill="#F4F5F1" />
-      <circle cx="0" cy="336" r="44" fill="#3A2FF0" />
-      <circle r="84" fill="#F4F5F1" />
-      <circle r="32" fill="#15171B" />
+      <circle cx="-290.98" cy="-168" r="46" fill="#FF6B00" />
+      <circle cx="290.98" cy="-168" r="44" fill="#FFFFFF" />
+      <circle cx="0" cy="336" r="44" fill="#1F32F5" />
+      <circle r="84" fill="#FFFFFF" />
+      <circle r="32" fill="#000000" />
     </svg>
   );
 }
 
-/** Floating top navigation shared by the dark pages. */
-export function Dock({ current }: { current?: "home" | "story" | "blog" | "updates" | "support" }) {
-  const download = current === "home" ? "#get" : "/#get";
+/** Floating top navigation shared by all editorial and product pages. */
+export function Dock({ current }: { current?: NavPage }) {
   return (
     <>
       <nav className="rv-dock" aria-label="Main">
-        <Link href="/" aria-label="Atomic Notes home" aria-current={current === "home" ? "page" : undefined}>
+        <Link
+          href="/"
+          className="shrink-0"
+          aria-label="Atomic Notes home"
+          aria-current={current === "home" ? "page" : undefined}
+        >
           <AtomMark />
         </Link>
-        <span className="rv-dock-sep rv-hide-sm" aria-hidden="true" />
-        <Link href="/story" className="rv-hide-sm" aria-current={current === "story" ? "page" : undefined}>
-          Story
+        <span className="rv-dock-sep rv-hide-sm shrink-0" aria-hidden="true" />
+        <Link
+          href="/features"
+          className="rv-hide-sm whitespace-nowrap shrink-0"
+          aria-current={current === "features" ? "page" : undefined}
+        >
+          Features
         </Link>
-        <Link href="/blog" className="rv-hide-sm" aria-current={current === "blog" ? "page" : undefined}>
-          Blogs
+        <Link
+          href="/blog"
+          className="rv-hide-sm whitespace-nowrap shrink-0"
+          aria-current={current === "blog" ? "page" : undefined}
+        >
+          Blog
         </Link>
-        <Link href="/updates" className="rv-hide-sm" aria-current={current === "updates" ? "page" : undefined}>
+        <Link
+          href="/updates"
+          className="rv-hide-sm whitespace-nowrap shrink-0"
+          aria-current={current === "updates" ? "page" : undefined}
+        >
           Updates
         </Link>
         <Link
-          href="/support-atomic-notes"
-          className="rv-hide-sm"
+          href="/support"
+          className="rv-hide-sm whitespace-nowrap shrink-0"
           aria-current={current === "support" ? "page" : undefined}
         >
           Support
         </Link>
         <MobileMenu current={current} repoUrl={REPO_URL} />
-        <span className="rv-dock-sep" aria-hidden="true" />
-        <a href={download} className="rv-dock-cta">
+        <span className="rv-dock-sep shrink-0" aria-hidden="true" />
+        <Link
+          href="/app"
+          className="rv-dock-cta whitespace-nowrap shrink-0"
+          aria-current={current === "app" ? "page" : undefined}
+        >
           <AtomDarkIcon />
-          Open
-        </a>
+          Open App
+        </Link>
       </nav>
       <RvMotion />
     </>
@@ -108,20 +138,38 @@ export function RvFooter() {
   return (
     <footer className="rv-footer">
       <div className="rv-wrap rv-foot">
-        <p className="rv-poster rv-foot-mark">Atomic Notes</p>
+        <div className="flex flex-col gap-3">
+          <p className="rv-poster rv-foot-mark">Atomic Notes</p>
+          <p className="text-[14px] text-white/50 max-w-[34ch] leading-relaxed">
+            Local-first, source-available notes for Android. Zero ads, zero AI, zero analytics.
+          </p>
+        </div>
         <nav className="rv-foot-nav" aria-label="Footer">
           <ul>
             <li>
-              <Link href="/story">Story</Link>
+              <Link href="/features">Features</Link>
             </li>
             <li>
-              <Link href="/blog">Blogs</Link>
+              <Link href="/app">Web Workspace</Link>
             </li>
             <li>
-              <Link href="/updates">Updates</Link>
+              <Link href="/updates">Updates &amp; Status</Link>
             </li>
             <li>
-              <Link href="/support-atomic-notes">Support</Link>
+              <a href={APK_URL}>Download APK</a>
+            </li>
+          </ul>
+          <ul>
+            <li>
+            </li>
+            <li>
+              <Link href="/blog">Blog</Link>
+            </li>
+            <li>
+              <Link href="/support">Help &amp; Support</Link>
+            </li>
+            <li>
+              <Link href="/support-atomic-notes">Sponsor &amp; Coins</Link>
             </li>
           </ul>
           <ul>
@@ -177,7 +225,6 @@ export const ICON_PATHS = {
   close: "M6 6l12 12M18 6L6 18",
   arrow: "M5 12h13M13 6l6 6-6 6",
   up: "M12 19V5M6 11l6-6 6 6",
-  // built-on tiles
   app: "M7 2.5h10v19H7zM9.5 6h5v4h-5zM9.5 13h5M9.5 15.5h3M11 19h2",
   hive: "M12 4.8l3.64 2.1v4.2L12 13.2l-3.64-2.1V6.9zM8.36 11.1L12 13.2v4.2l-3.64 2.1-3.64-2.1v-4.2zM15.64 11.1l3.64 2.1v4.2l-3.64 2.1L12 17.4",
   cloudUp: "M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.5 4.5 0 0 0 7 18zM12 15.5v-5M9.8 12.6l2.2-2.2 2.2 2.2",
@@ -189,7 +236,7 @@ export const ICON_PATHS = {
 
 export type IconName = keyof typeof ICON_PATHS;
 
-export function Icon({ name, size = 20, color = "#8F88FF" }: { name: IconName; size?: number; color?: string }) {
+export function Icon({ name, size = 20, color = "#FF8533" }: { name: IconName; size?: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
       <path

@@ -3,15 +3,16 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { ArrowRight } from "lucide-react";
+import type { NavPage } from "./Chrome";
 
-type Page = "home" | "story" | "blog" | "updates" | "support";
-
-const LINKS: { href: string; label: string; page: Page }[] = [
+const LINKS: { href: string; label: string; page: NavPage }[] = [
   { href: "/", label: "Home", page: "home" },
-  { href: "/story", label: "Story", page: "story" },
-  { href: "/blog", label: "Blogs", page: "blog" },
+  { href: "/features", label: "Features", page: "features" },
+  { href: "/blog", label: "Blog", page: "blog" },
   { href: "/updates", label: "Updates", page: "updates" },
-  { href: "/support-atomic-notes", label: "Support", page: "support" },
+  { href: "/support", label: "Support", page: "support" },
+  { href: "/app", label: "Open App", page: "app" },
 ];
 
 /**
@@ -19,7 +20,7 @@ const LINKS: { href: string; label: string; page: Page }[] = [
  * a circle, links rise in one after another, Escape or a link closes it, and focus stays inside while open.
  * It's portalled into the .rv page root because the dock is transformed, which would trap a fixed child.
  */
-export function MobileMenu({ current, repoUrl }: { current?: Page; repoUrl: string }) {
+export function MobileMenu({ current, repoUrl }: { current?: NavPage; repoUrl: string }) {
   const [open, setOpen] = useState(false);
   const [root, setRoot] = useState<HTMLElement | null>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -40,7 +41,6 @@ export function MobileMenu({ current, repoUrl }: { current?: Page; repoUrl: stri
     const prev = html.style.overflow;
     html.style.overflow = "hidden";
 
-    // the circle grows from the button's centre
     const b = button.current?.getBoundingClientRect();
     if (b && sheet.current) {
       sheet.current.style.setProperty("--mx", `${b.left + b.width / 2}px`);
@@ -56,14 +56,12 @@ export function MobileMenu({ current, repoUrl }: { current?: Page; repoUrl: stri
         return;
       }
       if (e.key !== "Tab" || !sheet.current || !button.current) return;
-      // keep Tab inside the sheet and the toggle
       const items = [button.current, ...sheet.current.querySelectorAll<HTMLElement>("a, button")];
       const i = items.indexOf(document.activeElement as HTMLElement);
       const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : i === items.length - 1 ? 0 : i + 1;
       e.preventDefault();
       items[next].focus();
     };
-    // a wider screen shows the full dock again
     const wide = window.matchMedia("(min-width: 768px)");
     const onWide = () => wide.matches && close(false);
 
@@ -82,7 +80,7 @@ export function MobileMenu({ current, repoUrl }: { current?: Page; repoUrl: stri
       <button
         ref={button}
         type="button"
-        className="rv-menu-btn"
+        className="rv-menu-btn whitespace-nowrap shrink-0"
         aria-expanded={open}
         aria-controls="rv-menu-sheet"
         onClick={() => (open ? close() : setOpen(true))}
@@ -116,16 +114,7 @@ export function MobileMenu({ current, repoUrl }: { current?: Page; repoUrl: stri
                         onClick={() => close(false)}
                       >
                         <span>{l.label}</span>
-                        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                          <path
-                            d="M5 12h13M13 6l6 6-6 6"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                        <ArrowRight size={20} strokeWidth={1.8} aria-hidden="true" />
                       </Link>
                     </li>
                   ))}
@@ -133,6 +122,9 @@ export function MobileMenu({ current, repoUrl }: { current?: Page; repoUrl: stri
               </nav>
               <div className="rv-menu-foot" style={{ "--i": LINKS.length } as React.CSSProperties}>
                 <p className="rv-menu-small">
+                  <Link href="/support-atomic-notes" onClick={() => close(false)}>
+                    Sponsor &amp; Coins
+                  </Link>
                   <Link href="/privacy" onClick={() => close(false)}>
                     Privacy
                   </Link>

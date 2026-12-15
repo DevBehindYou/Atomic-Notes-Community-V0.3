@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Icon } from "./Chrome";
+import { ArrowRight, LayoutGrid, List, Pin, Search } from "lucide-react";
 
 export type ShelfPost = {
   slug: string;
@@ -22,7 +22,9 @@ export type ShelfPost = {
 const fmt = (d?: string) => {
   if (!d) return "";
   const dt = new Date(`${d}T00:00:00Z`);
-  return isNaN(dt.getTime()) ? d : dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
+  return Number.isNaN(dt.getTime())
+    ? d
+    : dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 };
 const label = (s: string) => s.replace(/[-_]/g, " ");
 
@@ -41,7 +43,7 @@ export function BlogShelf({ posts }: { posts: ShelfPost[] }) {
     return posts.filter(
       (p) =>
         (cat === "all" || p.category === cat) &&
-        (!q || `${p.title} ${p.excerpt} ${p.tags.join(" ")} ${p.category}`.toLowerCase().includes(q))
+        (!q || `${p.title} ${p.excerpt} ${p.tags.join(" ")} ${p.category}`.toLowerCase().includes(q)),
     );
   }, [posts, query, cat]);
 
@@ -50,10 +52,13 @@ export function BlogShelf({ posts }: { posts: ShelfPost[] }) {
       <div className="rv-shelf-bar">
         <label className="rv-shelf-search">
           <span className="rv-sr">Search posts</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5" fill="none" stroke="#8F88FF" strokeWidth={1.8} strokeLinecap="round" />
-          </svg>
-          <input type="search" placeholder="Search notes from the build" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Search size={17} color="#FF8533" strokeWidth={1.9} aria-hidden="true" />
+          <input
+            type="search"
+            placeholder="Search notes from the build"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
         </label>
         <div className="rv-shelf-chips" role="group" aria-label="Category">
           {cats.map((c) => (
@@ -64,14 +69,10 @@ export function BlogShelf({ posts }: { posts: ShelfPost[] }) {
         </div>
         <div className="rv-shelf-view" role="group" aria-label="Layout">
           <button type="button" aria-pressed={view === "grid"} aria-label="Grid" onClick={() => setView("grid")}>
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" strokeWidth={1.7} />
-            </svg>
+            <LayoutGrid size={17} strokeWidth={1.8} aria-hidden="true" />
           </button>
           <button type="button" aria-pressed={view === "list"} aria-label="List" onClick={() => setView("list")}>
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" />
-            </svg>
+            <List size={17} strokeWidth={1.8} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -104,9 +105,7 @@ export function BlogShelf({ posts }: { posts: ShelfPost[] }) {
                   <span>Notes / {label(p.category)}</span>
                   {p.featured && (
                     <span className="rv-note-pin" title="Pinned">
-                      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinejoin="round" />
-                      </svg>
+                      <Pin size={13} strokeWidth={2} aria-hidden="true" />
                       Pinned
                     </span>
                   )}
@@ -117,6 +116,7 @@ export function BlogShelf({ posts }: { posts: ShelfPost[] }) {
                   alt={p.coverAlt}
                   width={1200}
                   height={630}
+                  referrerPolicy="no-referrer"
                   sizes={
                     p.featured && view === "grid"
                       ? "(max-width: 767px) 100vw, 60vw"
@@ -142,7 +142,7 @@ export function BlogShelf({ posts }: { posts: ShelfPost[] }) {
                   <span>{p.readingTime}</span>
                 </span>
                 <span className="rv-note-open" aria-hidden="true">
-                  <Icon name="arrow" color="#FFFFFF" size={16} />
+                  <ArrowRight size={16} color="#FFFFFF" strokeWidth={2} />
                 </span>
               </Link>
             </li>

@@ -223,6 +223,16 @@ test('production routes preserve authentication and public content', { timeout: 
     assert.deepEqual(await (await request('/api/controller/session', { headers: { ...foreign } })).json(), { admin: false });
   });
 
+  await t.test('Story is removed from routes, navigation and sitemap', async () => {
+    const retired = await request('/story');
+    assert.equal(retired.status, 404);
+    const home = await request('/');
+    assert.doesNotMatch(await home.text(), /href="\/story(?:[/"?#])/);
+    const sitemap = await request('/sitemap.xml');
+    assert.equal(sitemap.status, 200);
+    assert.doesNotMatch(await sitemap.text(), /\/story<\/loc>/);
+  });
+
   await t.test('static article, missing article and RSS feed remain available', async () => {
     const article = await request('/blog/atomic-notes-v1-18-2');
     assert.equal(article.status, 200);
@@ -445,7 +455,9 @@ test('Community calls the Server admin and public contract exactly as the Server
     }
     const calls = fake.seen.slice(before);
     assert.ok(calls.length >= 2);
-    assert.ok(calls.every((call) => call.path === '/api/public/notifications/active' && call.key === null));
+    const paths = new Set(calls.map((call) => call.path));
+    assert.deepEqual(paths, new Set(['/api/public/notifications/active', '/api/public/notifications/resolved']));
+    assert.ok(calls.every((call) => call.key === null));
   });
 
   await t.test('sign-in is throttled through the Server, per client', async () => {

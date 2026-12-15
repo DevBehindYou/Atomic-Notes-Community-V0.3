@@ -30,6 +30,8 @@ jobs:
         run: npm ci
       - name: Audit dependencies
         run: npm audit --audit-level=high
+      - name: Test public website models
+        run: npm run test:models
       - name: Typecheck
         run: npx tsc --noEmit
       - name: Build production site
