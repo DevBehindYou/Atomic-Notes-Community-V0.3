@@ -70,7 +70,7 @@ function sameOrigin(req: Request): boolean {
   const origin = req.headers.get("origin");
   if (!origin) return req.headers.get("sec-fetch-site") === "same-origin";
   try {
-    // Same rule as the Controller middleware: the Host header or the first forwarded host may match.
+    // The Host header or the first forwarded host may match.
     const forwarded = req.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
     const hosts = [req.headers.get("host"), forwarded].filter((h): h is string => Boolean(h)).map((h) => h.toLowerCase());
     return hosts.includes(new URL(origin).host.toLowerCase());

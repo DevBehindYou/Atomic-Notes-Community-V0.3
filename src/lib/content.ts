@@ -20,23 +20,6 @@ export type NotificationRow = {
   expires_at: string | null;
 };
 
-export const NOTIFICATION_TYPES = [
-  "server_down",
-  "server_restored",
-  "maintenance",
-  "new_update",
-  "update_required",
-  "bug_report",
-  "bug_fixed",
-  "new_feature",
-  "upcoming_feature",
-  "security",
-  "account",
-  "atomic_energy",
-  "general",
-] as const;
-
-export const PRIORITIES = ["low", "normal", "high", "critical"] as const;
 export const STATUSES = ["active", "resolved", "expired"] as const;
 
 /** The release the website describes. Update together with the App's pubspec.yaml. */

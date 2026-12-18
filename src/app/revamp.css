@@ -1,7 +1,7 @@
 /* ==========================================================================
    Revamp: the dark, hybrid-scroll pages (Home and Story).
    Every rule is scoped under .rv so the paper pages (blog, updates, support,
-   legal) and the Controller keep the styles in globals.css untouched.
+   legal) keep the styles in globals.css untouched.
    Class names start with rv- to stay clear of the existing global classes.
    ========================================================================== */
 

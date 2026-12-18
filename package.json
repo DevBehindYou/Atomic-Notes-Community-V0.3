@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "license": "UNLICENSED",
-  "description": "Atomic Notes community platform + secret Atomic-Controller admin panel.",
+  "description": "Atomic Notes community platform.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
