@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import "../revamp.css";
 import { getAllPosts } from "@/lib/blog";
 import { Dock, RvFooter } from "@/components/rv/Chrome";
@@ -15,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#15171B",
+  themeColor: "#000000",
 };
 
 export default function BlogIndex() {
@@ -94,11 +95,19 @@ export default function BlogIndex() {
             )}
             <div className="rv-blog-rss">
               <p className="rv-muted" style={{ fontSize: 15 }}>
-                New posts land in the RSS feed first.
+                New posts land in the RSS feed first. Looking for live release status or full capabilities?
               </p>
-              <a href="/feed.xml" className="rv-pill">
-                Follow by RSS
-              </a>
+              <div className="flex flex-wrap gap-3">
+                <a href="/feed.xml" className="rv-pill">
+                  Follow by RSS
+                </a>
+                <Link href="/updates" className="rv-pill">
+                  Live updates
+                </Link>
+                <Link href="/features" className="rv-pill">
+                  All features
+                </Link>
+              </div>
             </div>
           </div>
         </section>

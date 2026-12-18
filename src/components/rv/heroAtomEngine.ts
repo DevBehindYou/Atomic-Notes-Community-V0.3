@@ -7,10 +7,10 @@ type Vec = [number, number, number];
 type RGB = [number, number, number];
 type Pt = { x: number; y: number; s: number; z: number };
 
-const PAPER: RGB = [244, 245, 241];
-const SIGNAL: RGB = [75, 64, 255];
-const SIGNAL_LIGHT: RGB = [143, 136, 255];
-const MIST: RGB = [216, 214, 255];
+const PAPER: RGB = [255, 255, 255];
+const SIGNAL: RGB = [31, 50, 245];
+const SIGNAL_LIGHT: RGB = [255, 107, 0];
+const MIST: RGB = [120, 140, 255];
 const rgba = (c: RGB, a: number) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
 
 /** Ring radius (in orbit units), tilt around X, tilt around Z, angular speed in rad/s. */
@@ -120,8 +120,8 @@ export function createHeroAtom(canvas: HTMLCanvasElement, host: HTMLElement, anc
     const r = coreR();
     // halo behind the glass
     const halo = ctx.createRadialGradient(cx, cy, r * 0.4, cx, cy, r * 2.1);
-    halo.addColorStop(0, rgba([58, 47, 240], 0.32));
-    halo.addColorStop(1, rgba([58, 47, 240], 0));
+    halo.addColorStop(0, rgba([31, 50, 245], 0.34));
+    halo.addColorStop(1, rgba([31, 50, 245], 0));
     ctx.fillStyle = halo;
     ctx.beginPath();
     ctx.arc(cx, cy, r * 2.1, 0, Math.PI * 2);

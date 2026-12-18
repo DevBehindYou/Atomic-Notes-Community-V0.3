@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import "../revamp.css";
 import { Dock, RvFooter } from "@/components/rv/Chrome";
 import { SupportReactor } from "@/components/SupportReactor";
@@ -17,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#15171B",
+  themeColor: "#000000",
 };
 
 const GOES_TO: { t: string; d: string }[] = [
@@ -80,7 +81,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function SupportPage() {
   return (
     <div className="rv">
-      <Dock current="support" />
+      <Dock current="sponsor" />
       <main>
         {/* HERO */}
         <section className="rv-blog-hero" aria-labelledby="support-title">
@@ -110,6 +111,9 @@ export default function SupportPage() {
                 <a href="#how" className="rv-pill">
                   How coins arrive
                 </a>
+                <Link href="/support" className="rv-pill">
+                  Need troubleshooting help?
+                </Link>
               </div>
             </div>
             <div className="rv-paper-card rv-blog-mascot" style={{ width: 170 }}>
@@ -255,8 +259,8 @@ export default function SupportPage() {
               ))}
             </ol>
             <div className="rv-two" style={{ marginTop: 24, alignItems: "stretch" }}>
-              <div className="rv-paper" style={{ padding: 26, boxShadow: "8px 8px 0 #3A2FF0" }}>
-                <p className="rv-mono" style={{ color: "#3A2FF0", marginBottom: 8 }}>
+              <div className="rv-paper" style={{ padding: 26, boxShadow: "8px 8px 0 #FF6B00" }}>
+                <p className="rv-mono" style={{ color: "#1F32F5", marginBottom: 8 }}>
                   Important
                 </p>
                 <h3 style={{ fontSize: 22, marginBottom: 10 }}>Use the exact account email</h3>

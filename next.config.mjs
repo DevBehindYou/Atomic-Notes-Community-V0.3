@@ -27,6 +27,7 @@ const nextConfig = {
     ];
     return [
       { source: "/:path*", headers: [...shared, { key: "Content-Security-Policy", value: policy }] },
+      { source: "/app", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
     ];
   },
 };

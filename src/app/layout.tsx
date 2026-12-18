@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Bebas_Neue, Figtree, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { DEVELOPER_URL, SITE_URL } from "@/lib/site";
 import { FEED_ALTERNATE } from "@/lib/seo";
@@ -8,6 +8,11 @@ const bebas = Bebas_Neue({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-bebas",
+});
+const figtree = Figtree({
+  weight: ["300", "400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-figtree",
 });
 const hanken = Hanken_Grotesk({
   subsets: ["latin"],
@@ -74,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-US" className={`${bebas.variable} ${hanken.variable} ${mono.variable}`}>
+    <html lang="en-US" className={`${bebas.variable} ${figtree.variable} ${hanken.variable} ${mono.variable}`}>
       <body className="font-body antialiased">{children}</body>
     </html>
   );
