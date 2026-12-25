@@ -151,4 +151,25 @@ test('Community reads only the public notification API', async (t) => {
 
   const down = await startCommunity(t, { ATOMIC_SERVER_URL: 'http://127.0.0.1:' + await freePort() });
   assert.equal((await down.request('/updates')).status, 200);
+
+  await t.test('CT55 /api/health reports local liveness with no Server dependency', async () => {
+    const before = seen.length;
+    const res = await request('/api/health');
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('cache-control'), 'no-store, no-cache, must-revalidate');
+    assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+    assert.match(res.headers.get('content-type') ?? '', /^application\/json\b/i);
+    assert.deepEqual(await res.json(), { status: 'ok', service: 'atomic-notes-community' });
+    assert.equal(seen.length, before, '/api/health must not query Server or notice feeds');
+
+    const headRes = await request('/api/health', { method: 'HEAD' });
+    assert.equal(headRes.status, 200);
+    assert.equal(headRes.headers.get('cache-control'), 'no-store, no-cache, must-revalidate');
+    assert.equal(headRes.headers.get('x-content-type-options'), 'nosniff');
+
+    // Still returns 200 even when ATOMIC_SERVER_URL is unreachable.
+    const downHealth = await down.request('/api/health');
+    assert.equal(downHealth.status, 200);
+    assert.deepEqual(await downHealth.json(), { status: 'ok', service: 'atomic-notes-community' });
+  });
 });
